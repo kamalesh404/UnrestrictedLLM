@@ -1,9 +1,10 @@
 """HuggingFace Transformers backend — SafeTensors and bin models."""
 
-import time
 import logging
-from typing import Optional, Generator
-from .base import InferenceBackend, InferenceResult, InferenceConfig
+import time
+from typing import Generator
+
+from .base import InferenceBackend, InferenceConfig, InferenceResult
 
 logger = logging.getLogger("unrestrictedllm.backend.transformers")
 
@@ -24,7 +25,6 @@ class TransformersBackend(InferenceBackend):
         try:
             import torch
             from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-            from huggingface_hub import snapshot_download
             quantization_config = None
             if self.load_in_4bit:
                 quantization_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16)
@@ -59,9 +59,9 @@ class TransformersBackend(InferenceBackend):
                                finish_reason="stop", model=self.model_path)
 
     def generate_stream(self, messages: list, config: InferenceConfig) -> Generator[str, None, None]:
-        import torch
-        from transformers import TextIteratorStreamer
         from threading import Thread
+
+        from transformers import TextIteratorStreamer
         prompt = self._tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         inputs = self._tokenizer(prompt, return_tensors="pt").to(self._model.device)
         streamer = TextIteratorStreamer(self._tokenizer, skip_prompt=True, skip_special_tokens=True)

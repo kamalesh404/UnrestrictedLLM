@@ -1,6 +1,5 @@
 """Tests for inference backends."""
 
-import pytest
 from src.backends.base import InferenceConfig, InferenceResult
 
 

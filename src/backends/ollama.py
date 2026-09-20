@@ -1,11 +1,13 @@
 """Ollama API backend — connect to a local or remote Ollama server."""
 
-import time
 import json
 import logging
+import time
+from typing import Generator
+
 import requests
-from typing import Optional, Generator
-from .base import InferenceBackend, InferenceResult, InferenceConfig
+
+from .base import InferenceBackend, InferenceConfig, InferenceResult
 
 logger = logging.getLogger("unrestrictedllm.backend.ollama")
 

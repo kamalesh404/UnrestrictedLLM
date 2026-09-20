@@ -1,6 +1,7 @@
 """Tests for prompt template manager."""
 
 import pytest
+
 from src.utils.templates import PromptTemplate, TemplateManager
 
 

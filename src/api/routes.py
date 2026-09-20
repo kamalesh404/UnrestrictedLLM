@@ -1,9 +1,10 @@
 """API routes — OpenAI-compatible endpoints."""
 
+from typing import Optional
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional, list
-from ..core.conversation import Conversation
+
 from ..core.model_manager import ModelManager
 
 router = APIRouter()

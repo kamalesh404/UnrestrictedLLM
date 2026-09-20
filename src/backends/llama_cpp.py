@@ -1,9 +1,10 @@
 """llama.cpp backend for GGUF models — CPU and GPU inference."""
 
-import time
 import logging
-from typing import Optional, Generator
-from .base import InferenceBackend, InferenceResult, InferenceConfig
+import time
+from typing import Generator, Optional
+
+from .base import InferenceBackend, InferenceConfig, InferenceResult
 
 logger = logging.getLogger("unrestrictedllm.backend.llama_cpp")
 

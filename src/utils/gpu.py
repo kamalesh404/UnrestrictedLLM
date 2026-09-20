@@ -65,7 +65,7 @@ def get_recommended_backend() -> str:
         return "llama_cpp"  # CPU inference
     if gpu.backend == "cuda":
         try:
-            from llama_cpp import Llama
+            import llama_cpp  # noqa: F401 -- availability probe for llama_cpp
             return "llama_cpp"
         except ImportError:
             return "transformers"

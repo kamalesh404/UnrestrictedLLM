@@ -1,8 +1,9 @@
 """CLI entry point — UnrestrictedLLM command-line interface."""
 
-import click
-import sys
 from pathlib import Path
+
+import click
+
 from ..core.config import Config
 
 
@@ -49,8 +50,8 @@ def pull(ctx, name, backend):
 @click.pass_context
 def run(ctx, model, backend):
     """Interactive chat mode."""
-    from ..core.model_manager import ModelManager
     from ..core.conversation import Conversation
+    from ..core.model_manager import ModelManager
     config = ctx.obj["config"]
     manager = ModelManager(config.models_dir)
     model_name = model or config.default_model
@@ -91,9 +92,10 @@ def run(ctx, model, backend):
 def serve(ctx, host, port, model):
     """Start the OpenAI-compatible API server."""
     import uvicorn
-    from ..core.model_manager import ModelManager
-    from ..api.server import create_app
+
     from ..api.routes import set_manager
+    from ..api.server import create_app
+    from ..core.model_manager import ModelManager
     config = ctx.obj["config"]
     manager = ModelManager(config.models_dir)
     set_manager(manager)

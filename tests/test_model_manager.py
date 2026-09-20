@@ -1,8 +1,6 @@
 """Tests for model manager."""
 
-import pytest
-from pathlib import Path
-from src.core.model_manager import ModelManager, ModelInfo
+from src.core.model_manager import ModelInfo, ModelManager
 
 
 def test_model_manager_init(tmp_path):

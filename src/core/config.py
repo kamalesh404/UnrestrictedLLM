@@ -37,13 +37,15 @@ class Config:
     cache_dir: Path = field(default_factory=lambda: Path.home() / ".unrestrictedllm" / "cache")
     log_level: str = "INFO"
     default_model: str = "mistral-7b-instruct"
-    model: ModelConfig = field(default_factory=ModelConfig)
+    model: Optional[ModelConfig] = None
     server: ServerConfig = field(default_factory=ServerConfig)
     huggingface_token: Optional[str] = None
     cloud_provider: Optional[str] = None
     cloud_api_key: Optional[str] = None
 
     def __post_init__(self):
+        if self.model is None:
+            self.model = ModelConfig(name=self.default_model)
         self.models_dir.mkdir(parents=True, exist_ok=True)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         if self.huggingface_token is None:

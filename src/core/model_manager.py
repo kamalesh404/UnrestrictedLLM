@@ -1,11 +1,10 @@
 """Model manager — download, load, switch, and cache LLM models."""
 
 import json
-import hashlib
 import logging
-from pathlib import Path
-from typing import Optional, Dict, Any
 from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, Optional
 
 logger = logging.getLogger("unrestrictedllm.model_manager")
 

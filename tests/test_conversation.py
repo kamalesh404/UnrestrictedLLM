@@ -1,6 +1,6 @@
 """Tests for conversation management."""
 
-from src.core.conversation import Conversation, Message, Role
+from src.core.conversation import Conversation, Role
 
 
 def test_conversation_add_user():

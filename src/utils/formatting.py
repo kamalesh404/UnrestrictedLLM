@@ -1,7 +1,6 @@
 """Message formatting and markdown rendering utilities."""
 
 import re
-from typing import Optional
 
 
 def format_tokens(count: int) -> str:

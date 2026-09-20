@@ -1,7 +1,7 @@
 """SSE streaming for chat responses."""
 
-import json
 import asyncio
+import json
 from typing import AsyncGenerator
 
 
@@ -10,7 +10,7 @@ async def stream_response(generator, model: str = "") -> AsyncGenerator[str, Non
     loop = asyncio.get_event_loop()
     for chunk in generator:
         data = {
-            "id": f"chatcmpl-stream",
+            "id": "chatcmpl-stream",
             "object": "chat.completion.chunk",
             "created": 0,
             "model": model,

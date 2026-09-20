@@ -10,13 +10,21 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Kamalesh"}]
+dependencies = [
+    "click>=8.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "pydantic>=2.0",
+    "requests>=2.28",
+    "huggingface_hub>=0.16",
+]
 
 [project.optional-dependencies]
 llama_cpp = ["llama-cpp-python>=0.2"]
 transformers = ["transformers>=4.30", "torch>=2.0"]
 cloud = ["modal", "runpod"]
 ui = ["gradio>=3.40"]
-dev = ["pytest>=7.0", "ruff", "mypy"]
+dev = ["pytest>=7.0", "ruff", "mypy", "pytest-asyncio", "httpx"]
 
 [tool.ruff]
 line-length = 100

@@ -1,7 +1,7 @@
 """Tokenizer wrapper supporting HuggingFace and GGUF tokenizers."""
 
-from typing import Optional, List
 from dataclasses import dataclass
+from typing import List, Optional
 
 
 @dataclass

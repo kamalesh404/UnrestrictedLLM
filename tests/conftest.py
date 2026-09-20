@@ -1,9 +1,11 @@
 """Shared test fixtures."""
 
-import pytest
 from pathlib import Path
-from src.core.conversation import Conversation
+
+import pytest
+
 from src.core.config import Config
+from src.core.conversation import Conversation
 
 
 @pytest.fixture
